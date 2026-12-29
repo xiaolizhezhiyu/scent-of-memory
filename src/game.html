@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>记忆嗅觉　·　317 号房</title>
+<link rel="icon" href="../assets/icon.svg">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<main id="world">
+<canvas id="view" aria-label="317 号房三维场景"></canvas>
+<div id="tone"></div><div id="grain"></div>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z M16 9q3 3 0 6M19 6q5 6 0 12"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z M16 10l5 5 M21 10l-5 5"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M4 10V4h6 M14 4h6v6M20 14v6h-6 M10 20H4v-6"/></symbol>
+<symbol id="i-walk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.7 8.3l-2 5.4-5.4 2 2-5.4z" fill="currentColor"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M12 5l-7 7 7 7 M5 12h15"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16 M12 4v16"/></symbol>
+<symbol id="i-bars" viewBox="0 0 24 24"><path d="M3 13v-2 M7 17V7 M11 20V4 M15 15V9 M19 18V6 M23 13v-2"/></symbol>
+</defs></svg>
+<section id="loading"><div class="loader"><span>三一七</span><i></i><small id="loadText">正在铺开晨光</small><div id="fallback" hidden><a href="../index.html#film">观看画面版</a> · <a href="../index.html">返回展厅</a></div></div></section>
+<div id="spots" hidden></div>
+<div id="reticle" hidden></div>
+<header id="top" hidden>
+<button class="topmark" id="home" aria-label="主菜单"><svg><use href="#i-bars"/></svg><span>317</span></button>
+<div id="utils">
+<button id="movie" class="utility"><svg><use href="#i-play"/></svg><span>画面版</span></button>
+<button id="tour" class="utility" aria-controls="list" aria-expanded="false"><svg><use href="#i-walk"/></svg><span>去往</span></button>
+<button id="audio" aria-label="静音"><svg><use href="#i-sound"/></svg></button>
+<button id="full" aria-label="全屏"><svg><use href="#i-full"/></svg></button>
+</div>
+</header>
+<section id="menu" hidden>
+<a class="exit317" href="../index.html">←　返回展厅</a>
+<div class="intro">
+<div class="eyebrow"><i></i>ROOM 317 <b></b> 06:17 AM</div>
+<h1>记忆嗅觉</h1>
+<div class="sub">S C E N T　 O F　 M E M O R Y</div>
+<div class="options">
+<button id="enter" class="mainbtn"><svg><use href="#i-walk"/></svg>进入房间</button>
+<button id="live" class="mainbtn"><svg><use href="#i-bars"/></svg>实时运镜　·　可环顾</button>
+<button id="watch" class="mainbtn"><svg><use href="#i-play"/></svg>画面版　·　含序幕</button>
+<button id="direct" class="mainbtn"><svg><use href="#i-play"/></svg>跳过序幕　·　03:33</button>
+<button id="follow" class="mainbtn"><svg><use href="#i-bars"/></svg>本地音频跟播</button>
+</div>
+</div>
+<button id="quality" type="button" title="切换画质并重新载入">画质</button>
+<div class="credits">九月的清晨 <span></span> 交互短片</div>
+</section>
+<div id="hint" hidden>拖动环顾　·　W A S D 移动　·　点击光点互动</div>
+<button id="near" hidden></button>
+<div id="list" hidden><div class="eyebrow">ROOM 317</div><div id="places"></div><p id="directions">拖动环顾，滚轮变焦<br>W A S D 移动，E 互动，Esc 返回</p></div>
+<div id="stick" hidden><div></div></div>
+<div id="focus" hidden>
+<button id="back" class="utility"><svg><use href="#i-back"/></svg>返回房间</button>
+<div id="actions"><span id="explain"></span><button id="act" class="utility"></button></div>
+<div id="pianobar" hidden><button id="lower" aria-label="降低八度">−</button><span id="range"></span><button id="raise" aria-label="升高八度">＋</button><button id="playnotes" disabled>回放刚才的弹奏</button></div>
+</div>
+<form id="draft" hidden autocomplete="off"><input aria-label="输入短信草稿" id="message" placeholder="写下没有发出的话…" maxlength="56"><button>留在草稿箱</button></form>
+<section id="memory" aria-label="明信片里的回忆" hidden>
+<video id="flashback" playsinline preload="none" src="../media/gallery.mp4" aria-label="九月的空走廊，风掀起书上的明信片"></video>
+<img id="image" hidden alt="九月的空走廊，风掀起书上的明信片">
+<div class="memorytext">九月，走廊尽头<small>12 : 30　/　晴</small></div>
+<button id="return" class="utility"><svg><use href="#i-back"/></svg>放下明信片</button>
+<button id="replay" class="utility" hidden><svg><use href="#i-play"/></svg><span>重看</span></button>
+<button id="memorySound" aria-label="静音"><svg><use href="#i-sound"/></svg></button>
+</section>
+<section id="cinema" hidden><video id="film" playsinline preload="none" src="../media/film.mp4" aria-label="记忆嗅觉表演短片"></video><div id="controls"><button id="stop" class="utility"><svg><use href="#i-back"/></svg>进入房间</button><div class="timeline"><button id="pause" aria-label="暂停"><svg><use href="#i-pause"/></svg></button><input aria-label="进度" type="range" id="seek" min="0" max="1000" value="0"><span id="duration"></span><button id="cineSound" hidden aria-label="静音"><svg><use href="#i-sound"/></svg></button><button id="cineFull" aria-label="全屏"><svg><use href="#i-full"/></svg></button></div></div></section>
+<section id="scoreRun" hidden>
+ 
+ <div id="breath"></div><div id="thought"></div>
+ <div id="syncIntro">
+  <div class="eyebrow">ROOM 317　 /　 03:33</div>
+  <h2>本地跟播</h2>
+  <p>选择你有权使用的本地音频，画面会从序幕后开始。<br>文件只在当前浏览器播放，离开跟播时释放。</p>
+  <button id="playTrack" class="mainbtn"><svg><use href="#i-play"/></svg>仅看实时画面</button>
+  <button id="localTrack" class="utility">选择本地音频</button>
+  <button id="vocal" class="utility">从第一句人声开始</button>
+  <input id="trackFile" type="file" hidden accept="audio/*,.flac,.wav,.m4a,.mp3">
+  <small id="trackHelp">也可以在外部播放器放歌，听到第一句时按空格。左右键微调画面。</small>
+ </div>
+ <button id="resumeLive" class="utility" hidden><svg><use href="#i-play"/></svg>点击开始演出</button>
+ <div id="scoreTools"><select id="chapters" aria-label="跳至场景"><option value="" disabled selected>选择场景</option>
+ <option value="intro">清晨 · 序幕</option><option value="piano">钢琴 · 第一拍</option>
+ <option value="classroom">九月 · 空教室</option><option value="memory">午休 · 长廊</option>
+ <option value="typing">草稿 · 短信</option><option value="tea">两瓶茶</option>
+ <option value="failed">未送达</option><option value="rain">雨夜 · 末班车</option>
+ <option value="sunset">天台 · 晚霞</option><option value="apology">最后的草稿</option></select><button id="endScore" class="utility"><svg><use href="#i-back"/></svg>主菜单</button><span id="liveHelp">拖动环顾　·　双击回正　·　空格暂停</span>
+  <div id="scoreBar" hidden><button id="scorePause">暂停画面</button><input id="scrub" aria-label="原曲时间" type="range" min="0" max="214.42" step=".01" value="0"><output id="clock">0:00</output><button id="lag" aria-label="画面后退半秒">−0.5</button><button id="lead" aria-label="画面前进半秒">+0.5</button></div>
+ </div>
+</section>
+<div id="shade"></div>
+<div id="status" role="status" hidden></div>
+</main>
+<script src="load.js"></script>
+</body></html>

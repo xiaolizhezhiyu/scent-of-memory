@@ -1,0 +1,16 @@
+{
+  "name": "scent-of-memory",
+  "version": "1.0.0",
+  "description": "记忆嗅觉 · A room, a postcard, and an interactive short film",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node tools/build.cjs",
+    "start": "node tools/serve.cjs",
+    "test": "node tools/check.cjs",
+    "test:browser": "node tools/browser.cjs",
+    "unpack": "node tools/unpack.cjs"
+  },
+  "dependencies": { "three": "0.180.0" },
+  "devDependencies": { "esbuild": "0.25.10", "playwright-core": "1.55.0" }
+}

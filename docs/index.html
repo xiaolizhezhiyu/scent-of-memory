@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101719">
+<meta name="description" content="清晨六点十七分，317 号房。推开窗，弹一段钢琴，或从桌上的明信片走回九月的长廊。第一人称三维漫游与短片。">
+<meta property="og:title" content="记忆嗅觉 · Room 317">
+<meta property="og:description" content="一部可以走进去的三维短片。">
+<meta property="og:image" content="assets/cover.jpg">
+<title>记忆嗅觉 · Scent of Memory — Room 317</title>
+<link rel="icon" href="assets/icon.svg">
+<link rel="preload" href="assets/room.jpg" as="image" fetchpriority="high">
+<link rel="stylesheet" href="exhibit.css">
+<script defer src="exhibit.js"></script>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="window" viewBox="0 0 42 42"><g stroke-width="1.45"><path d="M5 38V16a16 16 0 0 1 32 0v22H5ZM21 1v37M5 22h32M1 38h40"/><path d="M11 32l10-5 8 3 8-4M21 27v11"/><circle cx="29.5" cy="14" r="3" stroke="none" fill="currentColor"/></g></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+ <symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 4.7v14.6l12-7.3Z"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.1" d="M8 5v14m8-14v14"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+ <symbol id="git" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.55v-2.14c-3.2.7-3.87-1.35-3.87-1.35-.52-1.32-1.28-1.67-1.28-1.67-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.95.11-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.69 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.17 1.17a10.98 10.98 0 0 1 5.75 0c2.2-1.48 3.17-1.17 3.17-1.17.62 1.58.23 2.75.11 3.04a4.43 4.43 0 0 1 1.18 3.08c0 4.42-2.69 5.39-5.25 5.67.41.35.78 1.05.78 2.12v3.16c0 .31.21.67.79.55A11.5 11.5 0 0 0 12 .8Z"/></symbol>
+</svg>
+<a class="skip" href="#scenes">跳到场景手记</a>
+<main>
+<section class="hero" id="start" aria-label="记忆嗅觉">
+ <div class="stage" aria-hidden="true">
+  <img src="assets/room.jpg" alt="" class="backdrop active" fetchpriority="high">
+  <img src="assets/hall.jpg" alt="" class="backdrop" decoding="async">
+  <img src="assets/rain.jpg" alt="" class="backdrop" decoding="async">
+  <img src="assets/sunset.jpg" alt="" class="backdrop" decoding="async">
+  <video muted loop playsinline preload="none" id="loop" poster="assets/room.jpg" data-src="media/loop.mp4"></video>
+ </div>
+ <header class="mast">
+  <a class="brand" href="#start" aria-label="317 号房，返回首页"><svg><use href="#window"/></svg><span>ROOM <b>317</b></span></a>
+  <nav aria-label="展厅导航"><a href="#scenes">场景手记</a><a href="#guide">漫游指南</a></nav>
+  <div class="mast-actions">
+   <button class="sound" type="button" aria-pressed="false" aria-label="打开环境声"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i><span>环境声</span></button>
+   <a class="git" aria-label="在 GitHub 查看项目" href="https://github.com/xiaolizhezhiyu/scent-of-memory" target="_blank" rel="noopener noreferrer"><svg><use href="#git"/></svg></a>
+  </div>
+ </header>
+ <div class="hero-body">
+  <div class="overline"><span></span>第一人称互动短片</div>
+  <h1>记忆嗅觉</h1>
+  <div class="english" lang="en">Scent of Memory</div>
+  <p class="opening">清晨六点十七分，台灯还亮着。<br>窗开了一条缝，九月的风又回来了。</p>
+  <div class="launch">
+   <a href="room/index.html#walk" class="enter">进入房间 <svg><use href="#arrow"/></svg></a>
+   <button class="screen" data-film="0"><span><svg><use href="#play"/></svg></span>观看短片 <small>03:54</small></button>
+  </div>
+ </div>
+ <div class="hero-bottom">
+  <div class="shot" aria-live="polite"><span id="shotNo">01</span><i></i><span id="shotName">317 号房</span><time id="shotAt">06:17</time></div>
+  <div class="selector" aria-label="切换主画面">
+   <button aria-label="317 号房" aria-pressed="true"><img src="assets/room.jpg" alt=""></button>
+   <button aria-label="午后长廊" aria-pressed="false"><img src="assets/hall.jpg" alt=""></button>
+   <button aria-label="雨夜车站" aria-pressed="false"><img src="assets/rain.jpg" alt=""></button>
+   <button aria-label="天台晚霞" aria-pressed="false"><img src="assets/sunset.jpg" alt=""></button>
+   <button class="motion" aria-label="暂停背景动画" title="暂停背景动画"><svg><use href="#pause"/></svg></button>
+  </div>
+ </div>
+</section>
+<section class="scenes content" id="scenes" aria-labelledby="scene-heading">
+ <div class="heading">
+  <div><div class="index">01 <i></i> SCENE NOTES</div><h2 id="scene-heading">场景手记</h2></div>
+  <p>明信片的背面写着「十二点半」。<br>从任何一幕进入，拖动画面，看看镜头之外。</p>
+ </div>
+ <div class="stills">
+  <a class="still" href="room/index.html#live?t=33.72">
+   <div class="photo"><img loading="lazy" decoding="async" src="assets/classroom.jpg" alt="阳光穿过白色窗帘，照在空教室的课桌和黑板上"><span>01</span><b>进入场景 <svg><use href="#ne"/></svg></b></div>
+   <div class="legend"><h3>空教室</h3><span>九月的风吹过最后一排。</span><svg><use href="#ne"/></svg></div>
+  </a>
+  <a class="still" href="room/index.html#live?t=43.95">
+   <div class="photo"><img loading="lazy" decoding="async" src="assets/hall.jpg" alt="长廊上铺满树影，白色窗帘扬起"><span>02</span><b>进入场景 <svg><use href="#ne"/></svg></b></div>
+   <div class="legend"><h3>午后长廊</h3><span>窗台上还放着两瓶茶。</span><svg><use href="#ne"/></svg></div>
+  </a>
+  <a class="still" href="room/index.html#live?t=164.9">
+   <div class="photo"><img loading="lazy" decoding="async" src="assets/rain.jpg" alt="雨水滑过站台玻璃，长椅上有一把红伞"><span>03</span><b>进入场景 <svg><use href="#ne"/></svg></b></div>
+   <div class="legend"><h3>末班车</h3><span>长椅上，有人落下了一把红伞。</span><svg><use href="#ne"/></svg></div>
+  </a>
+  <a class="still" href="room/index.html#live?t=186.21">
+   <div class="photo"><img loading="lazy" decoding="async" src="assets/sunset.jpg" alt="晾衣绳另一边，晚霞染亮远处的楼顶"><span>04</span><b>进入场景 <svg><use href="#ne"/></svg></b></div>
+   <div class="legend"><h3>天台晚霞</h3><span>收衣服的时候，太阳正好落下去。</span><svg><use href="#ne"/></svg></div>
+  </a>
+ </div>
+</section>
+<section class="guide content" id="guide" aria-labelledby="guide-heading">
+ <div class="guide-inner">
+  <div><div class="index">02 <i></i> FIELD GUIDE</div><h2 id="guide-heading">漫游指南</h2>
+   <p>从床边起身，去窗前听风。打开琴盖试试琴键，<br class="desktop">或者在手机里，留下一条不会发出的短信。</p>
+   <a class="text-link" href="room/index.html">打开主菜单 <svg><use href="#ne"/></svg></a>
+  </div>
+  <dl>
+   <div><dt>移动与环顾</dt><dd><kbd>W A S D</kbd> 移动，拖动画面环顾。手机用左侧摇杆移动。</dd></div>
+   <div><dt>靠近物件</dt><dd>点击光点或按 <kbd>E</kbd> 互动。按 <kbd>H</kbd> 可以直接选机位。</dd></div>
+   <div><dt>弹奏与回放</dt><dd>点击琴键，或用 <kbd>A S D F G H J K</kbd> 弹奏。回放只保留在当前页面。</dd></div>
+   <div><dt>跟随镜头</dt><dd><a href="room/index.html#live">实时运镜</a> 支持拖动环顾、空格暂停和切换章节。<a href="room/index.html#follow">本地跟播</a> 可选择自己的音频。</dd></div>
+  </dl>
+ </div>
+</section>
+</main>
+<footer>
+ <a class="brand" href="#start" aria-label="回到顶部"><svg><use href="#window"/></svg><span>ROOM <b>317</b></span></a>
+ <span>《记忆嗅觉》视觉习作　·　灵感来自 Top Barry 同名歌曲</span>
+ <a href="https://github.com/xiaolizhezhiyu/scent-of-memory/releases/latest" target="_blank" rel="noopener noreferrer">下载作品 <svg><use href="#ne"/></svg></a>
+ <a href="licenses/CREDITS.md">素材署名</a>
+</footer>
+<dialog id="cinema" aria-labelledby="screen-title">
+ <article>
+  <div class="cinema-head"><span id="screen-title">记忆嗅觉 <em> / </em> 画面版</span><button class="close" aria-label="关闭放映"><svg><use href="#close"/></svg></button></div>
+  <div class="screen-body"><video id="feature" playsinline controls preload="none" poster="assets/room.jpg" aria-label="记忆嗅觉，含清晨序幕的无配乐画面版"></video><div id="caption" aria-live="off" hidden></div></div>
+  <div class="cinema-tools"><div><button data-at="0">序幕</button><button data-at="20.792">钢琴</button><button data-at="64.75">长廊</button><button data-at="185.7">雨夜</button><button data-at="207.01">晚霞</button></div>
+   <div class="pick"><button id="pickMusic">选择本地音频</button><input type="file" id="audioInput" accept="audio/*,.m4a,.flac,.wav,.mp3" hidden><button id="pickLyrics">选择 LRC</button><input type="file" id="lyricsInput" accept=".lrc,.txt" hidden></div>
+  </div>
+  <p id="filmStatus" role="status">影片未附原曲。可选择约 3 分 33 秒的本地音频，序幕后自动对齐。文件仅在本机读取。</p>
+ </article>
+</dialog>
+<audio id="ambience" src="sounds/ambient.mp3" preload="none" loop></audio>
+<noscript><a href="media/film.mp4">直接播放画面版</a></noscript>
+</body>
+</html>

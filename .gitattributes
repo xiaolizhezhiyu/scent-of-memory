@@ -1,0 +1,15 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.mp4 binary
+*.mp3 binary
+*.woff2 binary
+*.bin binary
+*.glb binary
+*.blend binary
+docs/room/**/*.js linguist-generated=true
+docs/room/app.js linguist-generated=true
+docs/room/index.html linguist-generated=true
+docs/room/data/*.js binary
+docs/assets/room-serif.ttf binary
