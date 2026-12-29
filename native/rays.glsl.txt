@@ -1,0 +1,72 @@
+#version 460
+#extension GL_EXT_ray_tracing : require
+layout(set=0,binding=0) uniform accelerationStructureEXT world;
+layout(set=0,binding=1,rgba16f) uniform image2D frame_color;
+layout(set=0,binding=2) uniform sampler2D frame_depth;
+layout(set=0,binding=3,std140) uniform View {mat4 viewToWorld;mat4 invProj;vec4 mood;} frame;
+layout(location=0) rayPayloadEXT vec4 hit;
+vec3 readPoint(ivec2 xy){
+ xy=clamp(xy,ivec2(0),ivec2(gl_LaunchSizeEXT.xy)-1);
+ vec2 st=(vec2(xy)+.5)/vec2(gl_LaunchSizeEXT.xy);
+ vec4 pos=frame.invProj*vec4(st*2.-1.,texelFetch(frame_depth,xy,0).r,1.);
+ return pos.xyz/pos.w;
+}
+vec4 trace(vec3 o,vec3 d,float dist){
+ traceRayEXT(world,gl_RayFlagsOpaqueEXT,255,0,0,0,o,.002,d,dist,0);
+ return hit;
+}
+vec3 indirect(vec3 o, vec3 d, float dist){
+ vec4 sampleRT=trace(o,d,dist);
+ if(sampleRT.w<0.) return mix(vec3(.048,.057,.077),vec3(.67,.88,1.32)*frame.mood.x,smoothstep(-.6,.6,d.y));
+ return sampleRT.xyz;
+}
+void main(){
+ ivec2 xy=ivec2(gl_LaunchIDEXT.xy);
+ vec3 v=readPoint(xy);
+ if(v.z< -8.25||v.z>-.05)return;
+ vec3 p=(frame.viewToWorld*vec4(v,1.)).xyz;
+ if(abs(p.x)>2.08||p.z< -2.81||p.z>2.84||p.y<-.08||p.y>3.1)return;
+ vec3 A=readPoint(xy+ivec2(1,0))-v, B=v-readPoint(xy-ivec2(1,0));
+ vec3 C=readPoint(xy+ivec2(0,1))-v, D=v-readPoint(xy-ivec2(0,1));
+ vec3 n=mat3(frame.viewToWorld)*normalize(cross(abs(A.z)<abs(B.z)?A:B,abs(C.z)<abs(D.z)?C:D)+vec3(0.,0.,1e-12));
+ vec3 eye=normalize(frame.viewToWorld[3].xyz-p);
+ if(dot(n,eye)<0.)n=-n;
+ vec3 o=p+.003*n;
+ vec3 tangent=normalize(cross(n,abs(n.y)<.93?vec3(0,1,0):vec3(0,0,1)));
+ vec3 bitan=cross(n,tangent);
+ float occ=0.;
+ vec3 bounce=vec3(0.);
+ int count=int(frame.mood.w);
+ float phase=fract(52.982*fract(dot(vec2(xy),vec2(.06711056,.00583715))))*.85;
+ for(int i=0;i<count;i++){
+  float a=float(i)*2.399963+phase,k=(float(i)+.53)/float(count);
+  vec3 dir=n*sqrt(1.-k)+(tangent*cos(a)+bitan*sin(a))*sqrt(k);
+  vec4 s=trace(o,dir,2.85);
+  if(s.w>0.){
+   occ+=(1.-smoothstep(.008,.32,s.w));
+   bounce+=min(s.rgb,vec3(.84))*(1.-smoothstep(.14,2.85,s.w));
+  }
+ }
+ occ/=float(count);bounce/=float(count);
+ vec4 base=imageLoad(frame_color,xy);
+ vec3 c=base.xyz*(1.-.47*occ)+min(base.xyz+.03,vec3(.54))*bounce*.52;
+ // Trace through the actual aperture. Only surfaces that face the window receive sky fill.
+ vec3 w=vec3(-.56,1.99,-2.93)-o;
+ float wd=length(w);w/=wd;
+ if(dot(n,w)>0.&&trace(o,w,wd).a<0.){
+  c+=min(base.xyz+.016,vec3(.66))*vec3(.135,.24,.43)*frame.mood.x*max(0.,dot(n,w))/(1.+wd*.26);
+ }
+ vec3 reflectDir=reflect(-eye,n);
+ bool mirror=p.x>1.759&&p.z>1.09&&p.z<1.90&&abs(p.y-1.558)<.399&&n.x<-.9;
+ bool keys=p.x>1.24&&p.x<1.88&&abs(p.z+.944)<.77&&p.y>.62&&p.y<1.291;
+ bool floorboard=abs(p.y)<.005&&n.y>.96;
+ if(mirror||keys||floorboard){
+  vec3 refl=indirect(o,reflectDir,7.);
+  float gloss=pow(1.-clamp(dot(eye,n),0.,1.),4.);
+  if(mirror)c=mix(c,refl,.87);
+  else if(floorboard)c+=refl*(.018+.085*gloss);
+  else c+=refl*(.062+.19*gloss)*(1.-smoothstep(.06,.26,dot(c,vec3(.333))));
+ }
+ if(frame.mood.z>.5)c=vec3(.58-.5*occ)+bounce;
+ imageStore(frame_color,xy,vec4(c,base.a));
+}
