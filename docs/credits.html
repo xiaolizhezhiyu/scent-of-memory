@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101719">
+<title>素材署名 · 记忆嗅觉</title>
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="exhibit.css">
+<style>
+body{background:#0e1618}
+main{display:grid;grid-template-columns:minmax(310px,42%) 1fr;min-height:100svh}
+.proscenium{min-height:460px;height:100svh;position:sticky;top:0;padding:clamp(30px,5vw,95px);display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(170deg,#10171985,transparent 30%,#080f12de 95%),url("assets/desk.jpg") 55% center/cover}
+.return{font:14px var(--sans);display:flex;gap:15px;align-items:center;width:fit-content}
+.return span{font:28px Georgia}
+.proscenium div{font:italic 22px Georgia,serif;color:var(--sand)}
+.proscenium h1{font:500 clamp(42px,5.35vw,98px)/1.4 var(--serif);color:var(--paper);letter-spacing:.08em}
+article{width:100%;max-width:880px;margin:auto;padding:clamp(40px,6.3vw,106px) clamp(25px,6vw,95px);font:15px/2 var(--sans);color:#d3d4cb}
+h2{font-size:clamp(24px,2.2vw,36px);font-weight:500;color:var(--paper);margin:4px 0 13px}
+section{border-top:1px solid var(--line);margin-top:32px;padding-top:26px}
+p+p{margin-top:12px}
+article a{border-bottom:1px solid #edce9c66;color:var(--sand)}
+a:hover{color:white}
+small{font:12px Georgia,serif;letter-spacing:.21em;color:var(--sand)}
+article nav{display:flex;gap:16px 27px;flex-wrap:wrap;margin-top:38px;font-size:13px}
+@media(max-width:780px){main{display:block}.proscenium{position:relative;height:40svh;min-height:280px;padding:30px 7vw;background-position:50% 56%}.proscenium div{font-size:18px}article{padding:36px 7vw 65px;font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+ <header class="proscenium">
+  <a class="return" href="index.html"><span aria-hidden="true">←</span> 返回展厅</a>
+  <div><h1>素材署名</h1><span lang="en">Scent of Memory · Credits</span></div>
+ </header>
+ <article>
+  <small>ROOM 317　/　CREDITS</small>
+  <h2>记忆嗅觉</h2>
+  <p>这是一部受 Top Barry 同名歌曲启发的独立视觉习作，与艺人及厂牌没有官方关联。</p>
+  <section><small>01　/　SCENES</small><h2>场景与字体</h2>
+   <p>房间、长廊、教室、车站与天台使用 Blender、Three.js 和 Godot 制作。部分植被、校园背景和明信片图像由生成式图像工具辅助制作。</p>
+   <p>室内的木料、皮革、织物与墙面采用 <a href="https://polyhaven.com/textures">Poly Haven</a> 材质。手部网格来自 Amazon 的 WebXR 手部资源，已重新绑定和制作动作。</p>
+   <p>片名采用 Noto Serif SC 的精简字形集。字形版权归 Adobe 所有，使用 <a href="assets/OFL.txt">SIL 开源字体许可</a>。</p>
+  </section>
+  <section><small>02　/　SOUND</small><h2>琴声与环境声</h2>
+   <p>钢琴单音取自 Alexander Holm 的 <a href="https://github.com/Tonejs/audio/tree/master/salamander">Salamander Grand Piano</a>，遵循 <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>。按键时实时调整音高、音量、声像与释放时间。</p>
+   <p>房间底噪、风、水、脚步、琴盖、窗扇、按键和唱片表面声由项目脚本合成。影片未附原曲。选择的音频和字幕仅在本机读取。</p>
+  </section>
+  <nav aria-label="许可与署名"><a href="licenses/three.txt">Three.js 许可</a><a href="licenses/hands.md">手部资源许可</a><a href="licenses/CREDITS.md">完整署名</a><a href="index.html#film">观看短片 ↗</a></nav>
+ </article>
+</main>
+</body>
+</html>

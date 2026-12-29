@@ -8,6 +8,7 @@
 <p align="center">
   <a href="https://github.com/xiaolizhezhiyu/scent-of-memory/releases/latest/download/Room-317-Web.zip"><strong>下载离线漫游版</strong></a>
  　·　<a href="https://github.com/xiaolizhezhiyu/scent-of-memory/releases/latest/download/Room-317-Picture-1440p.mp4">下载 1440p 画面版</a>
+ 　·　<a href="https://github.com/xiaolizhezhiyu/scent-of-memory/releases/latest/download/Room-317-Windows-RTX.zip">Windows 光追版</a>
  　·　<a href="https://github.com/xiaolizhezhiyu/scent-of-memory/releases/latest">所有版本</a>
 </p>
 
@@ -21,7 +22,11 @@
 - **观看短片**　从清晨醒来，跟着镜头走过 3 分 54 秒。可以从钢琴、长廊、雨夜和晚霞直接开始。
 - **实时运镜**　在主菜单进入实时场景，拖动环顾，随时暂停或切换章节。手机可以使用触摸摇杆。
 
+另行下载 **Room-317-Picture-1440p.mp4** 后，点放映窗口的「载入 1440p」即可切到高清画面，保留播放位置。在支持展厅全屏的浏览器中，右上角的全屏按钮会保留本地字幕。
+
 画面版没有音乐音轨。放映窗口可以选择自己的本地录音与 LRC 字幕，自动预留清晨序幕。文件仅在浏览器中读取。原曲、完整歌词、伴奏与曲谱未随仓库分发。
+
+想看实时光追，可以下载 **Room-317-Windows-RTX.zip**，解压后双击 <code>Room-317.cmd</code>。按 <kbd>F2</kbd> 切换光追，左上角显示实际渲染状态。这个实验版聚焦宿舍内景，需要 Windows x64、Vulkan 和兼容的驱动。完整短片与回忆场景收录在离线漫游版。
 
 ## 场景手记
 

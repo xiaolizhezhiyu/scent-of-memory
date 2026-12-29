@@ -104,6 +104,50 @@ function reflect(){
  filmStatus.textContent=ready||has?
  [ready?(offset?'音频将从序幕结束处同步。':'音频已按全片时间同步。'):'影片未附原曲。',has?'已读取 '+lines.length+' 个字幕时间点。':'','关闭放映会清除本次选择。'].join(''):defaultStatus;
 }
+// A visitor can select the separate HD release without copying it into this folder.
+const pictureInput=one('#pictureInput'),pictureButton=one('#pickPicture'),screenBox=one('.screen-body');
+let hdUrl='',probe=null,probeUrl='',exitTimer=0;
+function clearProbe(){
+ if(probe){probe.onloadedmetadata=probe.onerror=null;probe.removeAttribute('src');probe.load();probe=null}
+ if(probeUrl)URL.revokeObjectURL(probeUrl);probeUrl='';pictureInput.value='';
+}
+function markQuality(){
+ one('#definition').textContent=hdUrl?'1440p':'720p';
+ pictureButton.textContent=hdUrl?'切回 720p':'载入 1440p';
+ pictureButton.title=hdUrl?'返回展厅内置画面版':'选择下载的 Room-317-Picture-1440p.mp4';
+}
+function usePicture(url){
+ const at=film.currentTime,resume=!film.paused,old=hdUrl,rate=film.playbackRate;
+ hdUrl=url;film.pause();film.src=hdUrl||'media/film.mp4';
+ film.currentTime=at;film.playbackRate=rate;
+ if(old)URL.revokeObjectURL(old);markQuality();reflect();
+ if(resume)film.play().catch(()=>{});
+}
+pictureButton.onclick=()=>{if(hdUrl)usePicture('');else pictureInput.click()};
+pictureInput.onchange=()=>{
+ const f=pictureInput.files?.[0];if(!f)return;clearProbe();
+ probe=document.createElement('video');probe.preload='metadata';probeUrl=URL.createObjectURL(f);
+ const reject=()=>{clearProbe();filmStatus.textContent='请选择下载页中的 Room-317-Picture-1440p.mp4，播放器会保留当前进度。'};
+ probe.onerror=reject;
+ probe.onloadedmetadata=()=>{
+  if(!cinema.open){clearProbe();return}
+  if(!Number.isFinite(probe.duration)||Math.abs(probe.duration-5612/24)>.12||probe.videoWidth!==2560||probe.videoHeight!==1440){reject();return}
+  const url=probeUrl;probeUrl='';clearProbe();usePicture(url);
+ };
+ probe.src=probeUrl;
+};
+function showExit(){
+ clearTimeout(exitTimer);screenBox.classList.add('show-exit');
+ exitTimer=setTimeout(()=>screenBox.classList.remove('show-exit'),2200);
+}
+if(screenBox.requestFullscreen&&document.fullscreenEnabled){
+ one('#fullView').hidden=false;film.controlsList?.add('nofullscreen');
+ one('#fullView').onclick=async()=>{
+  try{await screenBox.requestFullscreen();showExit()}catch{film.controlsList?.remove('nofullscreen');filmStatus.textContent='当前浏览器未允许展厅全屏，可用视频自带的全屏按钮。'}
+ };
+ one('#smallView').onclick=()=>{if(document.fullscreenElement===screenBox)document.exitFullscreen().catch(()=>{})};
+ for(const ev of ['pointermove','pointerdown'])screenBox.addEventListener(ev,()=>{if(document.fullscreenElement===screenBox)showExit()});
+}
 function openFilm(at=0){
  if(cinema.open)return;lastFocus=document.activeElement;
  document.documentElement.style.setProperty('--gutter',Math.max(0,innerWidth-document.documentElement.clientWidth)+'px');
@@ -113,9 +157,13 @@ function openFilm(at=0){
 }
 cinema.addEventListener('close',()=>{
  loadSerial++;film.pause();film.removeAttribute('src');film.load();
+ clearProbe();clearTimeout(exitTimer);
+ if(hdUrl){URL.revokeObjectURL(hdUrl);hdUrl='';markQuality()}
  cancelAnimationFrame(loopId);detach();lines=[];activeLine=-1;caption.hidden=true;caption.textContent='';
  lyricsInput.value='';reflect();animate();ambient();
- if(location.hash==='#film')history.replaceState(null,'',location.pathname+location.search);
+ if(location.hash==='#film'){
+  try{history.replaceState(null,'',location.href.split('#')[0])}catch{location.hash=''}
+ }
  if(lastFocus?.focus)lastFocus.focus({preventScroll:true});
 });
 cinema.addEventListener('click',e=>{if(e.target===cinema)cinema.close()});
@@ -133,12 +181,12 @@ audioInput.onchange=()=>{
  track.onloadedmetadata=()=>{
   const d=track.duration;
   if(!Number.isFinite(d)||Math.min(Math.abs(d-213.013),Math.abs(d-233.833))>3){
-   detach();filmStatus.textContent='请选择约 3 分 33 秒的音频，或含序幕的 3 分 54 秒音轨。';return;
+   detach();filmStatus.textContent='请选择约 3 分 33 秒的音频，或含序幕的 3 分 54 秒音轨。';if(wasPlaying)film.play().catch(()=>{});return;
   }
   offset=d>223?0:intro;ready=true;reflect();
   if(wasPlaying)film.play().catch(()=>{});
  };
- track.onerror=()=>{detach();filmStatus.textContent='浏览器无法读取这个音频。可以换成 MP3、WAV 或 M4A 文件。'};
+ track.onerror=()=>{detach();filmStatus.textContent='浏览器无法读取这个音频。可以换成 MP3、WAV 或 M4A 文件。';if(wasPlaying)film.play().catch(()=>{})};
  track.src=trackUrl;track.preload='auto';track.load();
 };
 one('#pickLyrics').onclick=()=>{
@@ -164,4 +212,9 @@ lyricsInput.onchange=async()=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&cinema.open)film.pause();animate();ambient()});
 window.addEventListener('pagehide',()=>{if(cinema.open)cinema.close();roomTone.pause();loop.pause()});
 window.addEventListener('pageshow',e=>{if(e.persisted){animate();ambient()}});
-if(location.hash==='#film')openFilm();
+function visitFilm(){
+ if(location.hash==='#film')openFilm();
+ else if(cinema.open)cinema.close();
+}
+window.addEventListener('hashchange',visitFilm);
+visitFilm();
